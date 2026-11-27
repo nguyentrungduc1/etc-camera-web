@@ -44,10 +44,10 @@ test('thiết bị nhập tay, giai đoạn và đợt giữ được sau reload
 async function syntheticCamera(context){
   await context.addInitScript(()=>{
     const play=HTMLMediaElement.prototype.play,draw=CanvasRenderingContext2D.prototype.drawImage;
-    Object.defineProperty(HTMLMediaElement.prototype,'srcObject',{configurable:true,get(){return null;},set(){}});
-    HTMLMediaElement.prototype.play=function(){if(this.id==='camera-video'){
+    Object.defineProperty(HTMLVideoElement.prototype,'srcObject',{configurable:true,get(){return null;},set(){}});
+    Object.defineProperty(HTMLVideoElement.prototype,'play',{configurable:true,value:function(){if(this.id==='camera-video'){
       for(const [key,value]of Object.entries({videoWidth:1600,videoHeight:1200,readyState:4}))Object.defineProperty(this,key,{configurable:true,get:()=>value});return Promise.resolve();
-    }return play.call(this);};
+    }return play.call(this);}});
     CanvasRenderingContext2D.prototype.drawImage=function(image,...args){
       if(image instanceof HTMLVideoElement&&image.id==='camera-video'){
         const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1200;
@@ -56,8 +56,9 @@ async function syntheticCamera(context){
       }return draw.call(this,image,...args);
     };
     const getUserMedia=async()=>{const track={stop(){},getCapabilities(){return {};}};return {getTracks:()=>[track],getVideoTracks:()=>[track]};};
-    if(navigator.mediaDevices)Object.defineProperty(navigator.mediaDevices,'getUserMedia',{configurable:true,value:getUserMedia});
-    else Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{getUserMedia}});
+    // Replace the getter result as a whole to keep the test independent of
+    // platform-specific native MediaDevices wrappers and video prototypes.
+    Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{getUserMedia}});
   });
 }
 test('chụp mô phỏng hai ảnh, phục hồi DB, lưu và xuất ZIP qua giao diện',async({page,context},testInfo)=>{

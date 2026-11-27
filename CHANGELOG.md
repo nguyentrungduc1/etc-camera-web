@@ -7,6 +7,7 @@
 - Ghi ảnh JPEG bằng ArrayBuffer để tránh lỗi chuẩn bị Blob trên WebKit. Đọc tương thích ảnh Blob cũ, giữ nguyên byte ảnh, kích thước và định dạng xuất.
 - Tránh tạo đợt trùng khi bấm nhiều lần hoặc thử lại sau kết quả lưu không rõ; giữ ảnh đang chụp để thử lưu lại khi lỗi, không bắt chụp lại.
 - Giảm đọc dữ liệu sau khi ghi thành công, giải phóng canvas sau lưu; cập nhật trạng thái giao diện từ kết quả transaction đã hoàn tất.
+- Thông báo nổi không chặn thao tác lên nút chụp hoặc nút thử lưu lại trên màn hình nhỏ.
 - Thêm tài nguyên có phiên bản và cập nhật cache an toàn; link `?v=0.1.1` nhận bản sửa ngay mà không xoá dữ liệu trình duyệt.
 - 34 kiểm thử Node đạt tại máy. 14 ca trình duyệt WebKit/Chromium đạt tại máy (12 ca luồng chính, 2 ca nâng cấp cache); CI chạy lại toàn bộ trước khi triển khai.
 
