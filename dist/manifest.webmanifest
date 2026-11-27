@@ -1,1 +1,14 @@
-{"id":"./","name":"Ảnh bảo dưỡng ETC","short_name":"Ảnh ETC","lang":"vi","start_url":"./","scope":"./","display":"standalone","background_color":"#f3f9f8","theme_color":"#005c59","icons":[{"src":"./assets/logo.png","sizes":"1254x1254","type":"image/png","purpose":"any"}]}
+{
+  "id": "./",
+  "name": "Ảnh bảo dưỡng ETC",
+  "short_name": "Ảnh ETC",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f9f8",
+  "theme_color": "#005c59",
+  "icons": [
+    { "src": "./assets/logo.png", "sizes": "1254x1254", "type": "image/png", "purpose": "any" }
+  ]
+}
