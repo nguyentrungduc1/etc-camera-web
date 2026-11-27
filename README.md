@@ -4,6 +4,8 @@
 
 **Mở ứng dụng:** https://nguyentrungduc1.github.io/etc-camera-web/
 
+Bản sửa lưu trữ 0.1.1: https://nguyentrungduc1.github.io/etc-camera-web/?v=0.1.1
+
 ## Sử dụng
 
 1. Mở bằng Safari, cho phép camera và vị trí.
@@ -39,6 +41,8 @@ Node.js 22 trở lên:
 ```sh
 npm ci
 npm test
+npx playwright install webkit chromium
+npm run test:browser
 npm start
 ```
 
@@ -48,6 +52,8 @@ Mở `http://127.0.0.1:4187`. Bản phát hành nằm trong `dist/`, không cầ
 - `test/`: kiểm thử nghiệp vụ, lưu trữ và ảnh mô phỏng có nhãn kiểm thử.
 - `.github/workflows/pages.yml`: chạy kiểm thử rồi triển khai GitHub Pages khi push `main` hoặc chạy thủ công.
 
-Browser harness chỉ có trên server phát triển tại `/__test__/browser.html`, không nằm trong bản phát hành. Khi cập nhật shell, đổi phiên bản cache trong `dist/sw.js`; worker mới chờ các tab cũ đóng trước khi kích hoạt.
+Browser harness chỉ có trên server phát triển tại `/__test__/browser.html`, không nằm trong bản phát hành. Các bài kiểm thử WebKit/Chromium dùng viewport điện thoại và ảnh mô phỏng có nhãn kiểm thử, không thay thế test camera/GPS iPhone thật.
+
+Khi cập nhật shell, đổi phiên bản cache, các module import và entrypoint đồng bộ. Script/CSS có phiên bản để vượt shell cũ; điều hướng ưu tiên mạng, có cache dự phòng khi offline. Không tự reload tab đang giữ ảnh chưa lưu.
 
 Giấy phép font Roboto được giữ tại `dist/assets/FONT_LICENSE.txt`.

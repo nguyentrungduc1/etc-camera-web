@@ -1,8 +1,8 @@
-import { AREAS, PHASES, parseCatalog, stationProfile, catalogForArea, phaseFor, laneLabel, displayTime, usableGps, validateEquipment } from './domain.js';
-import { LocalStore } from './storage.js';
-import { Camera, LocationCache } from './camera.js';
-import { drawStamp, thumbnail } from './watermark.js';
-import { photoFile, exportBundle, download } from './export.js';
+import { AREAS, PHASES, parseCatalog, stationProfile, catalogForArea, phaseFor, laneLabel, displayTime, usableGps, validateEquipment } from './domain.js?v=0.1.1';
+import { LocalStore, storageMessage } from './storage.js?v=0.1.1';
+import { Camera, LocationCache } from './camera.js?v=0.1.1';
+import { drawStamp, thumbnail } from './watermark.js?v=0.1.1';
+import { photoFile, exportBundle, download } from './export.js?v=0.1.1';
 
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=$('#app'),store=new LocalStore(),camera=new Camera();
@@ -18,7 +18,7 @@ const photos=(device=null,area=null,p=null)=>data.photos.filter(x=>x.sessionId==
 const countLabel=list=>Object.keys(PHASES).map(p=>`${PHASES[p]}: ${list.filter(x=>x.phase===p&&x.status==='complete').length}/${list.filter(x=>x.phase===p).length}`).join(' · ');
 const button=(label,action,cls='',extra='')=>`<button class="${cls}" data-action="${action}" ${extra}>${label}</button>`;
 function toast(message){$('#toast').textContent=message;$('#toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').hidden=true,5000);}
-function message(error){console.error(error);toast(error?.name==='QuotaExceededError'?'Bộ nhớ trình duyệt đã đầy. Xuất ảnh cũ để giữ an toàn, rồi thử lại.':error.message||'Thao tác chưa thành công.');}
+function message(error){console.error(error);toast(storageMessage(error));}
 function listen(action,fn,root=app){root.querySelectorAll(`[data-action="${action}"]`).forEach(el=>el.addEventListener('click',event=>Promise.resolve().then(()=>fn(el,event)).catch(message)));}
 function freeUrls(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];}
 function url(blob){const u=URL.createObjectURL(blob);urls.push(u);return u;}
@@ -33,7 +33,7 @@ async function navigate(next,{push=true}={}){
 }
 function render(){
   $('#back').hidden=view==='home';$('#title').textContent=view==='home'?'Ảnh bảo dưỡng ETC':session()?.station||'Ảnh bảo dưỡng ETC';
-  if(view==='home')renderHome();else if(view==='areas')renderAreas();else if(view==='work')renderWork();else if(view==='camera')renderCamera();else if(view==='gallery')renderGallery();
+  if(view==='home')renderHome();else if(view==='areas')renderAreas();else if(view==='work')renderWork();else if(view==='camera')renderCamera().catch(message);else if(view==='gallery')renderGallery();
 }
 function updateGps(){
   const node=$('#gps-status');if(!node)return;
@@ -52,10 +52,19 @@ function renderHome(){
   const input=$('#station-name'),hint=$('#lane-hint');
   const showHint=()=>{const p=stationProfile(input.value,profiles);hint.textContent=`Hướng vào: ${p.inboundLanes.join(', ')} · Hướng ra: ${p.outboundLanes.join(', ')}`;};
   showHint();input.addEventListener('input',showHint);
+  let creating=false,proposedSession=null;
   $('#station-form').addEventListener('submit',async event=>{
-    event.preventDefault();const station=input.value.trim();if(!station)return;
-    const submit=event.submitter;submit.disabled=true;
-    try{const s={id:id(),station,startedAt:new Date().toISOString(),lastArea:null,phases:{}};await store.createSession(s);await refresh();sessionId=s.id;await navigate('areas');navigator.storage?.persist?.().catch(()=>{});}catch(e){message(e);submit.disabled=false;}
+    event.preventDefault();const station=input.value.trim();if(!station||creating)return;
+    creating=true;const submit=event.submitter||$('#station-form button[type=submit]');submit.disabled=true;submit.textContent='Đang lưu đợt…';
+    if(proposedSession?.station!==station)proposedSession={id:id(),station,startedAt:new Date().toISOString(),lastArea:null,phases:{}};
+    try{
+      const s=proposedSession;
+      // Reconcile an earlier uncertain commit with the same ID; never create a second round.
+      const previous=await store.get('sessions',s.id);
+      if(!previous)await store.createSession(s);
+      if(!data.sessions.some(x=>x.id===s.id))data.sessions.push(previous||s);
+      data.settings.lastStation=station;sessionId=s.id;await navigate('areas');navigator.storage?.persist?.().catch(()=>{});
+    }catch(e){message(e);}finally{creating=false;submit.disabled=false;submit.textContent='＋ Tạo đợt làm việc';}
   });
   $('#rounds').innerHTML=data.sessions.length?[...data.sessions].sort((a,b)=>b.startedAt.localeCompare(a.startedAt)).map(s=>`<article class="card row"><button class="open-card grow" data-action="resume" data-id="${esc(s.id)}"><h3>${esc(s.station)}</h3><span class="muted">${displayTime(s.startedAt)} · ${data.photos.filter(p=>p.sessionId===s.id).length} ảnh</span></button>${button('Xoá','delete-round','text-button danger',`data-id="${esc(s.id)}" aria-label="Xoá đợt ${esc(s.station)}"`)}</article>`).join(''):'<p class="empty">Chưa có đợt làm việc nào.</p>';
   listen('resume',async el=>{sessionId=el.dataset.id;await navigate('areas');});
@@ -67,7 +76,7 @@ function renderAreas(){
   app.innerHTML=`<h1>Chọn khu vực</h1><p class="muted">Hướng vào: ${p.inboundLanes.join(', ')} · Hướng ra: ${p.outboundLanes.join(', ')}</p>${button('Xem ảnh đợt này','gallery','wide')}
     ${Object.entries(AREAS).map(([key,label])=>`<article class="card"><button class="open-card" data-action="area" data-id="${key}"><h3>${label}</h3><span class="muted">${countLabel(photos(null,key))}</span>${s.lastArea===key?'<span class="eyebrow">Khu vực vừa làm</span>':''}</button></article>`).join('')}
     <p class="muted">Số ảnh: đủ trường / tổng số. Chưa có GPS được lưu bản nháp.</p>`;
-  listen('area',async el=>{areaId=el.dataset.id;s.lastArea=areaId;await store.updateSession(s);deviceId=null;await navigate('work');});
+  listen('area',async el=>{const next={...s,lastArea:el.dataset.id};await store.updateSession(next);Object.assign(s,next);areaId=next.lastArea;deviceId=null;await navigate('work');});
   listen('gallery',()=>openGallery());
 }
 function renderWork(){
@@ -79,7 +88,7 @@ function renderWork(){
     ${gpsHtml()}${button(`Chụp ${PHASES[phase()]}`,'camera','primary wide',deviceId?'':'disabled')}
     <p class="muted">Giữ nguyên khu vực và giai đoạn khi chụp thiết bị tiếp theo.</p>`;
   app.querySelectorAll('input[name=device]').forEach(node=>node.addEventListener('change',()=>{deviceId=node.value;renderWork();}));
-  listen('phase',async el=>{const s=session();s.phases[areaId]=el.dataset.phase;await store.updateSession(s);renderWork();});
+  listen('phase',async el=>{const s=session(),next={...s,phases:{...s.phases,[areaId]:el.dataset.phase}};await store.updateSession(next);Object.assign(s,next);renderWork();});
   listen('add-device',()=>openDeviceDialog());
   listen('camera',()=>navigate('camera'));
   listen('gallery',()=>openGallery(areaId));
@@ -111,7 +120,7 @@ function openDeviceDialog(){
   listen('cancel',()=>closeDialog(dialog),dialog);
   listen('save-device',async()=>{
     const e=validateEquipment({id:id(),sessionId,areaId,catalogCode:chosen?.code||'',name:input.value.trim()||chosen?.name||'',laneMode,lanes});
-    save.disabled=true;try{await store.addEquipment(e);deviceId=e.id;await refresh();closeDialog(dialog);renderWork();}catch(err){update();throw err;}
+    save.disabled=true;try{await store.addEquipment(e);data.equipment.push(e);deviceId=e.id;closeDialog(dialog);renderWork();}catch(err){update();throw err;}
   },dialog);
   list();update();dialogOpen(dialog);
 }
@@ -150,18 +159,29 @@ function setCaptureBusy(value){
 async function savePending(){
   if(!pending)return;setCaptureBusy(true);
   try{
-    const {frame,photo}=pending;
-    if(!photo.original){try{photo.original=await frame.original;}catch(err){frame.original=import('./watermark.js').then(m=>m.canvasBlob(frame.canvas));throw err;}}
+    const job=pending,{frame,photo}=job;
+    if(!photo.original){try{photo.original=await frame.original;}catch(err){frame.original=import('./watermark.js?v=0.1.1').then(m=>m.canvasBlob(frame.canvas));throw err;}}
     if(!photo.stamped)photo.stamped=await drawStamp(frame.canvas,photo);
     if(!photo.thumbnail)photo.thumbnail=await thumbnail(frame.canvas);
-    await store.addPhoto(photo);const elapsed=Math.round(performance.now()-frame.frameAt);
-    pending=null;await refresh();
+    let saved;
+    if(job.saveAttempted){
+      const previous=await store.get('photos',photo.id);
+      if(previous){
+        if(previous.sessionId!==photo.sessionId||previous.equipmentId!==photo.equipmentId||previous.capturedAt!==photo.capturedAt||previous.original.size!==photo.original.size||previous.stamped.size!==photo.stamped.size)throw Error('Mã ảnh trùng với ảnh đã lưu. Bản cũ được giữ nguyên; hãy tải ảnh đang chụp ra trước.');
+        const {original,stamped,thumbnail,...metadata}=previous;saved=metadata;
+      }
+    }
+    job.saveAttempted=true;if(!saved)saved=await store.addPhoto(photo);
+    const elapsed=Math.round(performance.now()-frame.frameAt);
+    if(!data.photos.some(p=>p.id===saved.id))data.photos.push(saved);
+    frame.canvas.width=1;frame.canvas.height=1;pending=null;
     $('#capture-status').textContent=`Đã lưu ${photo.width} × ${photo.height} · ${(elapsed/1000).toFixed(1)} giây${photo.gps?'':' · Bản nháp: chưa có GPS'}`;
     $('#pending-actions').hidden=true;setCaptureBusy(false);toast('Đã lưu ảnh trên thiết bị');
   }catch(err){setCaptureBusy(false);$('[data-action=shutter]').disabled=true;$('[data-action=retry-camera]').disabled=true;$('#pending-actions').hidden=false;$('#capture-status').textContent='Chưa lưu được. Ảnh vẫn được giữ trong tab này; hãy thử lưu lại.';message(err);}
 }
 function openGallery(area='',device=''){filter={area,device,phase:''};selectedPhotos.clear();galleryLimit=60;return navigate('gallery');}
-async function renderGallery(){
+function renderGallery(){return renderGalleryContents().catch(message);}
+async function renderGalleryContents(){
   freeUrls();
   const devices=data.equipment.filter(e=>e.sessionId===sessionId);
   const list=photos().filter(p=>(!filter.area||p.areaId===filter.area)&&(!filter.phase||p.phase===filter.phase)&&(!filter.device||p.equipmentId===filter.device)).sort((a,b)=>b.capturedAt.localeCompare(a.capturedAt));
@@ -222,16 +242,19 @@ window.addEventListener('popstate',()=>{if(view!=='home')back().catch(message);}
 window.addEventListener('beforeunload',event=>{if(busy||pending){event.preventDefault();event.returnValue='';}});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){gps.stop();if(!busy&&!pending){streamGeneration++;camera.stop();}}
-  else{gps.start();if(view==='camera'&&!busy&&!pending)renderCamera();}
+  else{gps.start();store.get('settings','lastStation').catch(message);if(view==='camera'&&!busy&&!pending)renderCamera().catch(message);}
 });
 window.addEventListener('pagehide',()=>{gps.stop();camera.stop();});
+window.addEventListener('pageshow',event=>{if(event.persisted){gps.start();store.get('settings','lastStation').catch(message);if(view==='camera'&&!busy&&!pending)renderCamera().catch(message);}});
 async function installOffline(){
   if(!('serviceWorker'in navigator))return;
-  try{const r=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;offlineReady=true;const n=$('#offline-state');if(n)n.textContent='Sẵn sàng ngoại tuyến';
+  let timer;
+  try{const r=await navigator.serviceWorker.register('./sw.js?v=0.1.1',{updateViaCache:'none'});await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Chưa sẵn sàng ngoại tuyến')),12000);})]);offlineReady=true;const n=$('#offline-state');if(n)n.textContent='Sẵn sàng ngoại tuyến';
     r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('Có bản cập nhật. Đóng các tab ETC rồi mở lại sau khi lưu ảnh.');});});
-  }catch{const n=$('#offline-state');if(n)n.textContent='Chưa lưu được ứng dụng ngoại tuyến. Cần mạng để mở lại.';}
+  }catch{const n=$('#offline-state');if(n)n.textContent='Chưa lưu được ứng dụng ngoại tuyến. Cần mạng để mở lại.';}finally{clearTimeout(timer);}
 }
-try{
+async function start(){try{
   const [groups,p]=await Promise.all(['catalog.json','stations.json'].map(async name=>{const r=await fetch(`./${name}`);if(!r.ok)throw Error('Không tải được danh mục.');return r.json();}));
   catalog=parseCatalog(groups);profiles=p;await store.open();await refresh();render();gps.start();installOffline();
-}catch(err){app.innerHTML=`<h1>Chưa mở được ứng dụng</h1><p class="error">${esc(err.message)}</p><p>Hãy dùng Safari/Chrome thường, không dùng chế độ riêng tư, kiểm tra kết nối rồi mở lại.</p>`;}
+}catch(err){app.innerHTML=`<h1>Chưa mở được ứng dụng</h1><p class="error">${esc(storageMessage(err))}</p><p>Dữ liệu cũ được giữ nguyên. Nếu đang mở trong Zalo/Messenger, hãy chọn mở bằng Safari.</p>${button('Thử mở lại','retry-start','primary')}`;listen('retry-start',()=>start());}}
+start();

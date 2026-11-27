@@ -1,4 +1,4 @@
-import { stampLines } from './domain.js';
+import { stampLines } from './domain.js?v=0.1.1';
 export function wrapLines(context,lines,maxWidth) {
   const result=[];
   for(const text of lines) {

@@ -1,6 +1,6 @@
-import { LocalStore } from '/storage.js?browser-test=v2';
-import { drawStamp, canvasBlob, stampLayout, thumbnail } from '/watermark.js?browser-test=v2';
-import { exportBundle } from '/export.js?browser-test=v2';
+import { LocalStore } from '../storage.js?v=0.1.1';
+import { drawStamp, canvasBlob, stampLayout, thumbnail } from '../watermark.js?v=0.1.1';
+import { exportBundle } from '../export.js?v=0.1.1';
 const result=document.querySelector('#result'),checks=document.querySelector('#checks');
 const check=(value,label)=>{if(!value)throw Error(label);const li=document.createElement('li');li.textContent=`ĐẠT — ${label}`;checks.append(li);};
 document.querySelector('#run').addEventListener('click',async()=>{

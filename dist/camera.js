@@ -1,4 +1,4 @@
-import { canvasBlob } from './watermark.js';
+import { canvasBlob } from './watermark.js?v=0.1.1';
 export class Camera {
   async open(video) {
     this.stop();

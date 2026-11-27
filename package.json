@@ -1,13 +1,15 @@
 {
   "name": "etc-camera-web",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/domain.test.mjs",
-    "start": "node serve.mjs"
+    "test": "node --test test/*.test.mjs",
+    "start": "node serve.mjs",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "fake-indexeddb": "^6.2.8"
   }
 }
