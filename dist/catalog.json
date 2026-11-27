@@ -1,0 +1,453 @@
+[
+  {
+    "code": "I.1",
+    "name": "Thiết bị trên giá long môn (14)",
+    "items": [
+      {
+        "code": "I.1.1",
+        "name": "Hệ thống thiết bị đọc thẻ RFID + giá treo",
+        "laneHints": [
+          "1-2",
+          "3-4",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.1.2",
+        "name": "Thiết bị chuyển mạch cho đầu đọc dự phòng",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.1.3",
+        "name": "Cảm biến laser phát hiện xe và giá treo",
+        "laneHints": [
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.1.4",
+        "name": "Camera quan sát toàn cảnh (bao gồm thẻ nhớ 128GB)",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.1.5",
+        "name": "Camera quan sát biển số xe",
+        "laneHints": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.1.6",
+        "name": "Camera quan sát làn xe (bao gồm thẻ nhớ 128GB)",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.1.7",
+        "name": "Đèn báo tình trạng làn",
+        "laneHints": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.1.8",
+        "name": "Tủ điều khiển ETC",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.1.9",
+        "name": "Thiết bị chuyển mạch, hộp phối quang, thiết bị định tuyến mạng",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.1.10",
+        "name": "Mô-đun SFP quang Single mode Gbps",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.1.11",
+        "name": "Thiết bị chuyển đổi tín hiệu I/O sang Ethernet",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.1.12",
+        "name": "Giá treo ăng ten RFID",
+        "laneHints": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.1.13",
+        "name": "Tủ chứa thiết bị đọc RFID",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.1.14",
+        "name": "Giá treo cảm biến laser",
+        "laneHints": [
+          "3-4"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "I.2",
+    "name": "Thiết bị trên đảo thu phí (8)",
+    "items": [
+      {
+        "code": "I.2.1",
+        "name": "Barrier tự động",
+        "laneHints": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.2.2",
+        "name": "Vòng từ",
+        "laneHints": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.2.3",
+        "name": "Đèn tín hiệu giao thông",
+        "laneHints": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.2.4",
+        "name": "Bảng báo điện tử",
+        "laneHints": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.2.5",
+        "name": "Trụ gắn bảng báo điện tử và camera",
+        "laneHints": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.2.6",
+        "name": "Còi đèn cảnh báo",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "I.2.7",
+        "name": "Cabin thu phí",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "I.2.8",
+        "name": "Khung chống va cabin và chống va đầu đảo",
+        "laneHints": [
+          "none"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "I.3",
+    "name": "Thiết bị trong cabin thu phí (6)",
+    "items": [
+      {
+        "code": "I.3.1",
+        "name": "Máy tính thu phí",
+        "laneHints": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.3.2",
+        "name": "Màn hình máy tính thu phí",
+        "laneHints": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.3.3",
+        "name": "Bàn điều khiển thủ công",
+        "laneHints": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.3.4",
+        "name": "Tủ điều khiển làn",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "I.3.5",
+        "name": "Chuyển mạch Ethernet công nghiệp 8 cổng Gbps",
+        "laneHints": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "code": "I.3.6",
+        "name": "Bộ lưu điện (UPS) tại cabin",
+        "laneHints": [
+          "none"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "I.4",
+    "name": "Thiết bị tại khu vực Nhà điều hành thu phí (5)",
+    "items": [
+      {
+        "code": "I.4.1",
+        "name": "Máy chủ dữ liệu thu phí",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "I.4.2",
+        "name": "Màn hình máy chủ",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "I.4.3",
+        "name": "Bộ chuyển đổi màn hình – bàn phím – chuột (KVM Switch)",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "I.4.4",
+        "name": "Firewall",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "I.4.5",
+        "name": "Camera quan sát phòng máy chủ",
+        "laneHints": [
+          "none"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "I.5",
+    "name": "Hệ thống hạ tầng, cáp điện, cáp mạng, cáp tín hiệu (3 dòng)",
+    "items": [
+      {
+        "code": "I.5.1-5",
+        "name": "Hệ thống cáp tín hiệu, điều khiển; cáp điện Cu/XLPE/PVC; cáp mạng FTP Cat5e; cáp quang Single Mode; cáp điều khiển; dây nguồn; dây tiếp đất...",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "I.5.7",
+        "name": "Hộp phối quang (ODF) 8 cổng",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "I.5.8",
+        "name": "Hộp phối quang (ODF) 32 cổng dạng rack",
+        "laneHints": [
+          "none"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "I.6",
+    "name": "Chống sét lan truyền (1 dòng)",
+    "items": [
+      {
+        "code": "I.6.1-2",
+        "name": "Thiết bị cắt lọc sét 1 pha 20A, 63A",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "II",
+    "name": "Phần dự phòng thực hiện theo kế hoạch thực tế (15)",
+    "items": [
+      {
+        "code": "II.1",
+        "name": "Bảo trì, bảo dưỡng giá long môn",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.2",
+        "name": "Bảo dưỡng hố ga kỹ thuật",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.3",
+        "name": "Bảo trì, bảo dưỡng thiết bị nguồn 24VDC (giá long môn)",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "II.4",
+        "name": "Bảo trì, bảo dưỡng bộ PoE cho camera toàn cảnh, biển số và quan sát làn xe (giá long môn)",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "II.5",
+        "name": "Bảo trì, bảo dưỡng tủ điện cho giá long môn",
+        "laneHints": [
+          "1-2",
+          "3-4"
+        ]
+      },
+      {
+        "code": "II.6",
+        "name": "Bảo trì, bảo dưỡng các tủ điện cabin và trên đảo thu phí",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.7",
+        "name": "Bảo trì, bảo dưỡng thiết bị chuyển mạch Ethernet 24 cổng (tại nhà điều hành thu phí)",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.8",
+        "name": "Bảo trì, bảo dưỡng thiết bị chuyển mạch (tại nhà điều hành thu phí)",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.9",
+        "name": "Bảo trì, bảo dưỡng tủ Rack U42 (tại nhà điều hành thu phí)",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.10",
+        "name": "Bộ lưu điện (UPS) (tại nhà điều hành thu phí)",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.11",
+        "name": "Bảo trì, bảo dưỡng bộ nguồn PoE (midspan) (tại nhà điều hành thu phí)",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.12",
+        "name": "Bảo trì, bảo dưỡng điều hòa nhiệt độ tại phòng máy chủ",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.13",
+        "name": "Bảo trì, bảo dưỡng máy biến áp",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.14",
+        "name": "Bảo dưỡng máy phát điện",
+        "laneHints": [
+          "none"
+        ]
+      },
+      {
+        "code": "II.15",
+        "name": "Bảo trì, bảo dưỡng tủ ATS",
+        "laneHints": [
+          "none"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "etc-camera-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/domain.test.mjs",
+    "start": "node serve.mjs"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.8"
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#005c59">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Chụp ảnh Trước, Trong, Sau bảo dưỡng ETC. Đóng dấu ngày giờ, GPS, thiết bị và làn; lưu trên thiết bị.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Ảnh bảo dưỡng ETC</title>
+  <link rel="icon" href="./assets/logo.png">
+  <link rel="apple-touch-icon" href="./assets/logo.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar"><button id="back" class="icon" aria-label="Quay lại" hidden>‹</button><img src="./assets/logo.png" alt="" width="40" height="40"><div><strong id="title">Ảnh bảo dưỡng ETC</strong><span class="eyebrow">Bản web thử nghiệm</span></div><button id="help" class="icon" aria-label="Hướng dẫn">?</button></header>
+  <main id="app"><p role="status">Đang mở dữ liệu trên thiết bị…</p></main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="device-dialog" aria-labelledby="device-title"></dialog>
+  <dialog id="photo-dialog" aria-label="Xem ảnh đã đóng dấu"></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><h2 id="help-title">Dùng trên iPhone</h2><p>Mở link bằng <strong>Safari</strong>, chọn <strong>Chia sẻ → Thêm vào màn hình chính</strong>. Cho phép camera và vị trí khi được hỏi.</p><p>Ảnh lưu trong trình duyệt của thiết bị này. Muốn đưa vào thư viện: mở ảnh → <strong>Chia sẻ / Lưu ảnh → Lưu hình ảnh</strong>.</p><p>Web không tự tạo album hoặc xoá ảnh đã xuất trong thư viện. Ảnh có thể mất nếu bạn xoá dữ liệu Safari hoặc hệ thống dọn bộ nhớ. Hãy xuất bộ ảnh sau mỗi đợt.</p><p>Mở online lần đầu để tải ứng dụng. Khi báo “Sẵn sàng ngoại tuyến”, bạn có thể mở lại khi mất mạng trên cùng trình duyệt.</p><form method="dialog"><button class="primary">Đã hiểu</button></form></dialog>
+  <noscript>Ứng dụng cần JavaScript để chụp và lưu ảnh.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

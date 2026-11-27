@@ -1,0 +1,31 @@
+[
+  {
+    "key": "nhat_le",
+    "stationName": "Nhật Lệ",
+    "aliases": [
+      "Trạm Nhật Lệ",
+      "Nút giao Nhật Lệ"
+    ],
+    "inboundLanes": [
+      1
+    ],
+    "outboundLanes": [
+      2,
+      3
+    ],
+    "isException": true
+  },
+  {
+    "key": "default",
+    "stationName": null,
+    "inboundLanes": [
+      1,
+      2
+    ],
+    "outboundLanes": [
+      3,
+      4
+    ],
+    "isException": false
+  }
+]
